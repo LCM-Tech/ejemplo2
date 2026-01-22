@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LC Memorys | Pink Illusionist</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+:root {
+    --bg-dark:#050103;
+    --card-bg:#12020a;
+    --hot-pink:#ff2d75;
+    --soft-pink:#f8a5c2;
+    --neon-glow:rgba(255,45,117,.4);
+    --white:#fff;
+}
+
+body{
+    background:var(--bg-dark);
+    font-family:Inter,sans-serif;
+    color:var(--white);
+    margin:0;
+    display:flex;
+    justify-content:center;
+    padding:20px;
+}
+
+.main-wrapper{width:90%;max-width:380px}
+
+.glass-card{
+    background:var(--card-bg);
+    border:1px solid rgba(255,45,117,.3);
+    border-radius:35px;
+    padding:30px 20px;
+    box-shadow:0 10px 40px rgba(0,0,0,.8);
+    text-align:center;
+}
+
+.profile-pic{
+    width:90px;height:90px;
+    border-radius:50%;
+    border:2px solid var(--hot-pink);
+    object-fit:cover;
+}
+
+.status-badge{
+    margin-top:8px;
+    background:var(--hot-pink);
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:10px;
+    box-shadow:0 0 12px var(--neon-glow);
+}
+
+h1{margin:10px 0;font-size:22px}
+.tagline{font-size:12px;color:var(--soft-pink);margin-bottom:25px}
+
+a{text-decoration:none}
+
+.main-button{
+    background:linear-gradient(45deg,var(--hot-pink),#ff5e9a);
+    color:#fff;
+    padding:16px;
+    border-radius:20px;
+    font-weight:bold;
+    display:block;
+    width:80%;
+    margin:0 auto 30px;
+    border:none;
+    box-shadow:0 8px 15px var(--neon-glow);
+    cursor:pointer;
+}
+
+.main-button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 0 25px var(--neon-glow);
+}
+
+.link-item{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,45,117,.1);
+    padding:18px;
+    border-radius:22px;
+    display:flex;
+    align-items:center;
+    margin-bottom:15px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.link-item:hover{
+    background:rgba(255,45,117,.05);
+    border-color:var(--hot-pink);
+}
+
+.icon-box{margin-right:15px;font-size:22px}
+.icon-box i{color:var(--hot-pink)}
+
+.link-info h3{margin:0;color:var(--hot-pink)}
+.link-info p{margin:4px 0 0;font-size:12px;color:#888}
+
+/* MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.85);
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.modal-content{
+    background:#1a020c;
+    border:2px solid var(--hot-pink);
+    border-radius:25px;
+    width:90%;
+    max-width:340px;
+    padding:25px;
+    animation:fadeUp .3s ease;
+}
+
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(20px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.close{
+    float:right;
+    font-size:24px;
+    cursor:pointer;
+    color:var(--hot-pink);
+}
+
+.service-card{
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,45,117,.2);
+    border-radius:18px;
+    padding:15px;
+    margin-bottom:12px;
+    cursor:pointer;
+}
+
+.service-card.active{
+    border-color:var(--hot-pink);
+    box-shadow:0 0 15px var(--neon-glow);
+}
+
+#planDescription{
+    white-space:pre-line;
+    font-size:14px;
+    color:#ddd;
+    margin:15px 0 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="main-wrapper">
+<div class="glass-card">
+
+<img src="kopkl.png" class="profile-pic" alt="Nami Luvx">
+
+<div class="status-badge">Magic On</div>
+
+<h1>Nami Luvx</h1>
+<span class="tagline">LC Memorys — Pink Edition</span>
+
+<a href="contacto.vcf" download class="main-button">
+<i class="fas fa-heart"></i> GUARDAR CONTACTO
+</a>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/525566242665?text=Hola%20quiero%20mi%20tarjeta%20NFC%20rosa" 
+   target="_blank" class="link-item">
+<div class="icon-box"><i class="fab fa-whatsapp"></i></div>
+<div class="link-info">
+<h3>WhatsApp</h3>
+<p>Contacto directo</p>
+</div>
+</a>
+
+<!-- INSTAGRAM -->
+<a href="https://www.instagram.com/nami.luvx" 
+   target="_blank" class="link-item">
+<div class="icon-box"><i class="fab fa-instagram"></i></div>
+<div class="link-info">
+<h3>Instagram</h3>
+<p>@nami.luvx</p>
+</div>
+</a>
+
+<!-- CATÁLOGO -->
+<div class="link-item" onclick="toggleCatalog()">
+<div class="icon-box"><i class="fas fa-wand-sparkles"></i></div>
+<div class="link-info">
+<h3>Catálogo Magic</h3>
+<p>Ver planes disponibles</p>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- MODAL -->
+<div id="catalogModal" class="modal">
+<div class="modal-content">
+
+<div id="catalogList">
+<span class="close" onclick="toggleCatalog()">&times;</span>
+<h3 style="color:var(--hot-pink)">Catálogo Magic</h3>
+
+<div class="service-card" onclick="openPlan('spark')">
+<h4>Plan Básico – The Spark</h4>
+<p>$250 MXN pago único</p>
+</div>
+
+<div class="service-card active" onclick="openPlan('illusionist')">
+<h4>Plan Premium – The Illusionist</h4>
+<p>$49 MXN / mes</p>
+</div>
+
+<div class="service-card" onclick="openPlan('master')">
+<h4>Plan Empresarial – The Grand Master</h4>
+<p>$89 MXN / mes</p>
+</div>
+</div>
+
+<div id="planDetail" style="display:none">
+<span class="close" onclick="backToCatalog()">←</span>
+<h3 id="planTitle" style="color:var(--hot-pink)"></h3>
+<p id="planDescription"></p>
+
+<a id="orderBtn" class="main-button" target="_blank">
+ENCARGAR 💖
+</a>
+
+<button class="main-button" onclick="backToCatalog()">REGRESAR</button>
+</div>
+
+</div>
+</div>
+
+<script>
+function toggleCatalog(){
+    const m=document.getElementById("catalogModal");
+    m.style.display=m.style.display==="flex"?"none":"flex";
+    backToCatalog();
+}
+
+function openPlan(plan){
+    document.getElementById("catalogList").style.display="none";
+    document.getElementById("planDetail").style.display="block";
+
+    let t="",d="",l="";
+
+    if(plan==="spark"){
+        t="Plan Básico – The Spark";
+        d="💰 $250 MXN (pago único)\n\nIncluye tarjeta NFC física y perfil digital estático.";
+        l="https://wa.me/525566242665?text=Quiero%20el%20Plan%20Básico%20The%20Spark";
+    }
+
+    if(plan==="illusionist"){
+        t="Plan Premium – The Illusionist";
+        d="💰 $49 MXN al mes\n\nActualizaciones ilimitadas y galería dinámica.";
+        l="https://wa.me/525566242665?text=Quiero%20el%20Plan%20Premium%20The%20Illusionist";
+    }
+
+    if(plan==="master"){
+        t="Plan Empresarial – The Grand Master";
+        d="💰 $89 MXN al mes\n\nAnalíticas, enlaces personalizados y soporte prioritario.";
+        l="https://wa.me/525566242665?text=Quiero%20el%20Plan%20Empresarial%20The%20Grand%20Master";
+    }
+
+    document.getElementById("planTitle").innerText=t;
+    document.getElementById("planDescription").innerText=d;
+    document.getElementById("orderBtn").href=l;
+}
+
+function backToCatalog(){
+    document.getElementById("catalogList").style.display="block";
+    document.getElementById("planDetail").style.display="none";
+}
+</script>
+
+</body>
+</html>
